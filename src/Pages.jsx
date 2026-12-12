@@ -9,3 +9,10 @@ export function Report({ data }) {
     {[["type", "Sipas llojit"], ["trigger", "Sipas shkaktarit"]].map(([k, t]) => (
       <div className="box" key={k}>
         <h2>{t}</h2>
+{count(k).map(([n, c]) => <label key={n}>{n}: {c}<meter min="0" max={data.logs.length} value={c} /></label>)}
+        {!data.logs.length && "Shëno një tik që të shfaqen të dhënat."}
+      </div>
+    ))}
+    <button onClick={() => window.print()}>Printo ose ruaj si PDF</button>
+  </>);
+}
