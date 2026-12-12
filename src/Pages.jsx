@@ -67,3 +67,46 @@ export function Tools({ go }) {
     </div>
   </>;
 }
+export function Settings({ data, save, logout }) {
+  const [tab, setTab] = useState("profile");
+  const tabs = [["profile","Profili"],["security","Fjalëkalimi dhe siguria"],["preferences","Preferencat"]];
+  return <>
+    <p className="eyebrow">KONTROLLO LLOGARINË</p><h1>Llogaria dhe cilësimet</h1>
+    <div className="settings-layout">
+      <nav className="settings-tabs" aria-label="Cilësimet e llogarisë">
+        {tabs.map(([id,label]) => <button key={id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>{label}</button>)}
+      </nav>
+      <section className="settings-content">
+        {tab === "profile" && <>
+          <h2>Profili</h2><p className="muted">Menaxho informacionin bazë të profilit.</p>
+          <Account data={data} save={save} logout={logout} mode="profile" />
+        </>}
+        {tab === "security" && <>
+          <h2>Fjalëkalimi dhe siguria</h2><p className="muted">Përditëso fjalëkalimin dhe kontrollo mënyrën e kyçjes.</p>
+          <Account data={data} save={save} logout={logout} mode="security" />
+          <div className="box security-note"><b>Gjendja e sigurisë</b><p>Ky version ruan llogarinë lokalisht në këtë shfletues. Nuk ka ende hyrje nga pajisje të tjera, verifikim me email ose autentikim me dy hapa.</p></div>
+        </>}
+        {tab === "preferences" && <>
+          <h2>Preferencat e aplikacionit</h2><p className="muted">Përshtate pamjen sipas nevojave të tua.</p>
+          {[["big", "Tekst më i madh", "Rrit madhësinë e tekstit në aplikacion."], ["still", "Redukto animacionet", "Çaktivizo animacionet dhe lëvizjet dekorative."]].map(([k,t,d]) => (
+            <label className="preference-row" key={k}><span><b>{t}</b><small>{d}</small></span><input type="checkbox" checked={!!data[k]} onChange={(e) => save({ [k]: e.target.checked })} /></label>
+          ))}
+        </>}
+      </section>
+    </div>
+  </>;
+}
+
+export function Help() {
+  const q = [
+    ["Ku ruhen të dhënat?", "Vetëm në këtë shfletues."],
+    ["A është e sigurt llogaria?", "Është mbrojtje lokale demonstruese. Shënimet nuk janë të enkriptuara."],
+    ["Si e ndryshoj fjalëkalimin?", "Hape faqen Llogaria."],
+    ["E harrova fjalëkalimin?", "Nuk mund të rikthehet. Mund t’i fshish të dhënat dhe të fillosh nga e para."],
+  ];
+  return (<>
+    <h1>Ndihmë</h1>
+    {q.map(([a, b]) => <details className="box" key={a}><summary>{a}</summary><p>{b}</p></details>)}
+    <p>Në rast urgjence thirr 112.</p>
+  </>);
+}
