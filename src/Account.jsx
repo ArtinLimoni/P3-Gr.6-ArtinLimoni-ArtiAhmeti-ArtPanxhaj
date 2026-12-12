@@ -106,3 +106,7 @@ export function Account({ data, save, logout, mode = "all" }) {
         <p className="security-event"><b>Kyçja aktuale</b><small>Ky shfletues · aktive</small></p>
         {(data.securityEvents || []).length ? data.securityEvents.map((x) => <p className="security-event" key={x.id}><b>{x.action}</b><small>{new Date(x.id).toLocaleString("sq")}</small></p>) : <p className="muted">Nuk ka ende veprime të tjera të regjistruara.</p>}
         <button className="alt" onClick={logout}>Dil nga kjo pajisje</button>
+      </div>
+    </>}
+  </>;
+}
