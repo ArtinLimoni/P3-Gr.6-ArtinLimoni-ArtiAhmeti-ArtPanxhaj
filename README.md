@@ -34,6 +34,25 @@ Aplikacioni është i strukturuar në 5 seksione kryesore:
 
 ---
 
+## 🔄 Si Funksionon (Rrjedha e Përdorimit)
+
+1. **Krijimi i llogarisë lokale:** Përdoruesi regjistrohet me një pseudonim dhe fjalëkalim direkt në shfletues.
+2. **Regjistrimi i përditshëm:** Shtohen episode të tikeve ose shënime në ditar me vetëm disa klikime nga *Ballina* ose *Mjetet*.
+3. **Menaxhimi i stresit:** Përdoren ushtrimet e frymëmarrjes dhe kartelat edukative në momente ngarkese.
+4. **Përgatitja për vizitën mjekësore:** Gjenerohet raporti i përmbledhur tek *Aktiviteti* për ta diskutuar me mjekun.
+5. **Kontrolli i plotë mbi privatësinë:** Të dhënat mund të eksportohen në çdo kohë ose të fshihen plotësisht nga pajisja.
+
+---
+
+## 🛠️ Teknologjitë dhe Arkitektura
+
+* **Frontend:** React + Vite për ndërfaqe të shpejtë dhe reaktive.
+* **Kriptografia (Client-Side):** Web Crypto API (`crypto.subtle`) për gjenerimin e `salt` unik (`crypto.randomUUID()`) dhe derivimin e fjalëkalimit me **PBKDF2 (SHA-256, 100,000 iteracione)**.
+* **Ruajtja e të dhënave:** `localStorage` i shfletuesit, pa varësi nga serverë të jashtëm.
+* **Qasja e dizajnit:** Mobile-first, i fokusuar në qartësi vizuale, aksesueshmëri dhe përdorim të lehtë në gjuhën shqipe.
+
+---
+
 ## 🚀 Nisja në Kompjuter
 
 Ndiq hapat e mëposhtëm për ta ekzekutuar projektin lokalisht:
