@@ -31,3 +31,22 @@ export function Journal({ data, save }) {
     ))}
   </>);
 }
+export function Activity({ go, data }) {
+  const items = [
+    ["history", "Historia e tikeve", `${data.logs.length} shënime të ruajtura`, "Shiko regjistrimet sipas datës dhe intensitetit"],
+    ["journal", "Ditari personal", `${(data.notes || []).length} shënime`, "Shkruaj si je ndier dhe çfarë ke vërejtur"],
+    ["report", "Raporti për mjekun", "Përmbledhje e regjistrimeve", "Përgatit një raport për konsultën"],
+    ["help", "Pyetje të shpeshta", "Përgjigje të shkurtra", "Gjej përgjigje për përdorimin e aplikacionit"],
+    ["learn", "Qendra e informimit", "Mëso për Tourette", "Informacione dhe keqkuptime të zakonshme"],
+  ];
+  return <>
+    <p className="eyebrow">HAPËSIRA JOTE</p><h1>Aktiviteti dhe informimi</h1>
+    <p className="muted">Të gjitha shënimet, raportet dhe përgjigjet në një vend.</p>
+    <div className="hub-grid">
+      {items.map(([id, title, meta, desc]) => <button className="hub-card" key={id} onClick={() => go(id)}>
+        <span className="hub-icon">{id === "history" ? "◷" : id === "journal" ? "▤" : id === "report" ? "▥" : id === "help" ? "?" : "✳"}</span>
+        <span className="hub-title">{title}</span><span className="hub-meta">{meta}</span><span className="hub-desc">{desc}</span><span className="hub-arrow">Hap <b>→</b></span>
+      </button>)}
+    </div>
+  </>;
+}
