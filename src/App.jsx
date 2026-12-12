@@ -192,3 +192,191 @@ function Log({ data, save, go }) {
       {list.map((x) => <button type="button" key={x} aria-pressed={value === x} onClick={() => set(x)}>{x}</button>)}
     </div></fieldset>
   );
+  const pick = (label, value, set, list) => (
+    <label>{label}
+      <select value={value} onChange={(e) => set(e.target.value)}>{list.map((x) => <option key={x}>{x}</option>)}</select>
+    </label>
+  );
+  const add = () => {
+    save({ logs: [{ id: Date.now(), type, level, trigger, note: note.trim() }, ...data.logs] });
+    go("history");
+  };
+  return (<>
+    <h1>Shëno një tik</h1>
+    {seg("Lloji", type, setType, ["Motorik", "Vokal"])}
+    {pick("Shkaktari i mundshëm", trigger, setTrigger, ["Nuk e di", "Stres", "Lodhje", "Eksitim", "Zhurmë"])}
+    {seg("Intensiteti (1 i lehtë, 5 i fortë)", level, setLevel, [1, 2, 3, 4, 5])}
+    <label>Shënim shtesë (opsional)<textarea rows="3" maxLength="500" placeholder="P.sh. ku isha, sa zgjati, si u ndjeva…" value={note} onChange={(e) => setNote(e.target.value)} /></label>
+    <p className="muted">{note.length}/500 karaktere</p>
+    <button onClick={add}>Ruaj shënimin</button>
+  </>);
+}
+
+function Chart({ logs }) {
+  return (
+      <figure className="box">
+        <figcaption>Tiket në 7 ditët e fundit</figcaption>
+        <div className="chart">
+          {[6, 5, 4, 3, 2, 1, 0].map((i) => {
+            const day = new Date(); day.setDate(day.getDate() - i);
+            const c = logs.filter((l) => new Date(l.id).toDateString() === day.toDateString()).length;
+            return <div key={i}><span>{c}</span><i style={{ height: Math.min(c * 12, 96) + 2 }} /><small>{day.getDate()}.{day.getMonth() + 1}</small></div>;
+          })}
+        </div>
+      </figure>
+  );
+}
+
+function History({ data, save, go }) {
+  const n = data.logs.length;
+  const avg = n ? (data.logs.reduce((s, l) => s + l.level, 0) / n).toFixed(1) : 0;
+  return (<>
+    <h1>Historia</h1>
+    {!n && <><p>Ende s’ke shënime.</p><button onClick={() => go("log")}>Shëno të parin</button></>}
+    {n > 0 && <p>{n} shënime, intensiteti mesatar {avg} nga 5.</p>}
+    {n > 0 && (
+      <Chart logs={data.logs} />
+    )}
+    {data.logs.map((l) => (
+      <div className="box" key={l.id}>
+        <b>{l.type}, {l.level}/5</b><br />{l.trigger}, {new Date(l.id).toLocaleString("sq")}<br />{l.note && <p>{l.note}</p>}
+        <button className="alt" onClick={() => save({ logs: data.logs.filter((x) => x.id !== l.id) })}>Fshij</button>
+      </div>
+    ))}
+  </>);
+}
+
+function Breath({ go }) {
+  const [on, setOn] = useState(false);
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    const id = setInterval(() => setT((v) => v + 1), 1000);
+    return () => clearInterval(id);
+  }, [on]);
+  const inhale = t % 10 < 4;
+  return (
+    <div className="center">
+      <h1>Merr frymë ngadalë</h1>
+      <p>4 sekonda brenda, 6 sekonda jashtë. Nuk ke pse t’i ndalësh tiket.</p>
+      <div className={"circle" + (on && inhale ? " big" : "")} style={{ transitionDuration: inhale ? "4s" : "6s" }}>
+        {on ? (inhale ? "Merr frymë" : "Nxirre") : "Gati?"}
+      </div>
+      <p>Cikle të plota: {Math.floor(t / 10)}</p>
+      <button onClick={() => { setOn(!on); setT(0); }}>{on ? "Ndalo" : "Fillo"}</button>
+      <button className="alt" onClick={() => go("home")}>Përfundo</button>
+    </div>
+  );
+}
+
+function Learn() {
+  const [open, setOpen] = useState([]);
+  const cards = [
+    ["Çka është Tourette?", "Gjendje neurologjike me disa tike motorike dhe së paku një tik vokal, mbi një vit, që fillojnë para moshës 18."],
+    ["Të gjithë thonë fjalë të pahijshme?", "Jo. Kjo ndodh vetëm te një pakicë."],
+    ["A bëhen tiket me qëllim?", "Jo. Disa mund t’i mbajnë për pak, por kjo lodh."],
+    ["A ka ndihmë?", "Po. Disa persona përfitojnë nga ndërhyrjet e sjelljes, si CBIT. Diskuto mundësitë me profesionist shëndetësor."],
+  ];
+  return (<>
+    <h1>Rreth sindromës Tourette</h1>
+    <p>Kliko një kartë për përgjigjen. Hapur: {open.length} nga {cards.length}.</p>
+    <div className="flips">
+      {cards.map(([q, a], i) => {
+        const f = open.includes(i);
+        return (
+          <button key={q} className={"flip" + (f ? " done" : "")} aria-expanded={f}
+            onClick={() => setOpen(f ? open.filter((x) => x !== i) : [...open, i])}>
+            {f ? a : q}
+          </button>
+        );
+      })}
+    </div>
+  </>);
+}
+
+function Card({ data }) {
+  return (<>
+    <h1>Kartela ime</h1>
+    <p>Tregoja vetëm kujt të duash.</p>
+    <div className="box">
+      <b>{data.name || "Unë"} kam sindromën Tourette.</b><br />
+      Tiket nuk i bëj me qëllim. Ju lutem mos komentoni dhe më lejoni një pushim të shkurtër nëse më duhet.
+    </div>
+    <button onClick={() => window.print()}>Printo</button>
+  </>);
+}
+
+function Privacy({ data, wipe, terms }) {
+  const [sure, setSure] = useState(false);
+  const totalLogs = (data.logs || []).length;
+  const totalNotes = (data.notes || []).length;
+  const download = () => {
+    const safeData = { ...data, auth: undefined };
+    const blob = new Blob([JSON.stringify(safeData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "beyondticks-te-dhenat-e-mia.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return (
+    <section className="privacy-page">
+      <p className="eyebrow">KONTROLLI I TË DHËNAVE</p>
+      <h1>Privatësia jote</h1>
+      <p className="privacy-intro">Ti vendos çfarë ruhet dhe kur dëshiron ta shkarkosh ose ta fshish. Këtu mund t’i menaxhosh të dhënat e BeyondTicks.</p>
+
+      <div className="privacy-status">
+        <div className="privacy-status-icon" aria-hidden="true">✓</div>
+        <div>
+          <b>Të dhënat ruhen lokalisht</b>
+          <p>Në këtë version, informacionet e aplikacionit ruhen në hapësirën lokale të këtij shfletuesi. Nuk ka llogari të sinkronizuar me server.</p>
+        </div>
+      </div>
+
+      <div className="privacy-summary">
+        <div><span className="privacy-number">{totalLogs}</span><span>Regjistrime të tikeve</span></div>
+        <div><span className="privacy-number">{totalNotes}</span><span>Shënime në ditar</span></div>
+        <div><span className="privacy-number">{data.auth ? "Aktive" : "Jo aktive"}</span><span>Llogaria lokale</span></div>
+      </div>
+
+      <div className="privacy-section">
+        <div className="privacy-section-heading">
+          <span className="privacy-symbol">⇩</span>
+          <div><h2>Shkarko të dhënat</h2><p>Krijo një kopje JSON të të dhënave të tua për ruajtje personale.</p></div>
+        </div>
+        <button onClick={download}>Shkarko kopjen time</button>
+      </div>
+
+      <div className="privacy-section">
+        <div className="privacy-section-heading">
+          <span className="privacy-symbol">ⓘ</span>
+          <div><h2>Çfarë duhet të dish</h2><p>Shënimet dhe ditari ruhen në këtë pajisje. Ato nuk janë të enkriptuara dhe mund të jenë të qasshme për këdo që përdor të njëjtin profil të shfletuesit.</p></div>
+        </div>
+        <button className="alt" onClick={terms}>Lexo kushtet e përdorimit</button>
+      </div>
+
+      <div className="privacy-delete">
+        <div className="privacy-section-heading">
+          <span className="privacy-symbol danger-symbol">!</span>
+          <div><h2>F*****ë gjitha të dhënat</h2><p>Ky veprim e fshin llogarinë lokale, regjistrimet dhe shënimet e ditarit nga ky aplikacion në këtë shfletues. Veprimi nuk mund të zhbëhet.</p></div>
+        </div>
+        {!sure ? (
+          <button className="danger" onClick={() => setSure(true)}>Vazhdo te fshirja</button>
+        ) : (
+          <div className="delete-confirm" role="alert">
+            <b>A je i sigurt që dëshiron t’i fshish të gjitha?</b>
+            <p>Rekomandohet ta shkarkosh kopjen para se të vazhdosh.</p>
+            <div className="delete-actions">
+              <button className="danger" onClick={wipe}>Po, fshiji të gjitha</button>
+              <button className="alt" onClick={() => setSure(false)}>Anulo</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
