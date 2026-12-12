@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 BeyondTicks
+#  BeyondTicks
 **Aplikacion në gjuhën shqipe për vetë-monitorimin e tikeve, mbajtjen e ditarit dhe përgatitjen e bisedave me profesionistët shëndetësorë.**
 
 ![Status](https://img.shields.io/badge/Status-Prototip_Lokal-blue?style=flat-square)
