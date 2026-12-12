@@ -50,3 +50,20 @@ export function Activity({ go, data }) {
     </div>
   </>;
 }
+export function Tools({ go }) {
+  const items = [
+    ["breath", "Frymëmarrje e qetë", "Ushtrim i shkurtër frymëmarrjeje"],
+    ["card", "Kartela ime", "Shpjego Tourette në shkollë ose punë"],
+    ["log", "Shëno një tik", "Regjistro një përvojë të re"],
+  ];
+  return <>
+    <p className="eyebrow">MJETET</p><h1>Çfarë të duhet tani?</h1>
+    <p className="muted">Mjete të thjeshta që mund t’i përdorësh kur të duash.</p>
+    <div className="hub-grid">
+      {items.map(([id, title, desc]) => <button className="hub-card" key={id} onClick={() => go(id)}>
+        <span className="hub-icon">{id === "breath" ? "〰" : id === "card" ? "▣" : "+"}</span>
+        <span className="hub-title">{title}</span><span className="hub-desc">{desc}</span><span className="hub-arrow">Hap <b>→</b></span>
+      </button>)}
+    </div>
+  </>;
+}
