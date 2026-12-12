@@ -1,42 +1,46 @@
-# BeyondTicks
+<div align="center">
 
-BeyondTicks është një aplikacion demonstrues në gjuhën shqipe për vetë-monitorimin e tikeve, mbajtjen e ditarit dhe përgatitjen e një përmbledhjeje për bisedë me profesionistin shëndetësor.
+# 🧠 BeyondTicks
+**Aplikacion në gjuhën shqipe për vetë-monitorimin e tikeve, mbajtjen e ditarit dhe përgatitjen e bisedave me profesionistët shëndetësorë.**
 
-## Nisja në kompjuter
+![Status](https://img.shields.io/badge/Status-Prototip_Lokal-blue?style=flat-square)
+![Language](https://img.shields.io/badge/Gjuha-Shqip-red?style=flat-square)
+![Built With](https://img.shields.io/badge/Built_with-React_%2B_Vite-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Security](https://img.shields.io/badge/Auth-PBKDF2_%2B_Salt-green?style=flat-square)
+
+</div>
+
+---
+
+## 📖 Përmbledhje
+
+**BeyondTicks** është një aplikacion ueb demonstrues i krijuar për të ndihmuar përdoruesit të regjistrojnë, kuptojnë dhe menaxhojnë më lehtë episodet e tikeve në përditshmëri. Aplikacioni bashkon gjurmimin e shpejtë, mjetet qetësuese, edukimin dhe gjenerimin e një raporti të strukturuar për vizitat mjekësore.
+
+> ⚠️ **Shënim i rëndësishëm mjekësor:** Ky projekt është krijuar për qëllime demonstruese dhe studentore. **Nuk jep diagnozë mjekësore, nuk rekomandon trajtim dhe nuk zëvendëson profesionistin shëndetësor.** Mos vendos të dhëna identifikuese ose informacione që nuk dëshiron t'i ruash në këtë pajisje.
+
+---
+
+## ✨ Modulet dhe Organizimi i Aplikacionit
+
+Aplikacioni është i strukturuar në 5 seksione kryesore:
+
+| Moduli | Përshkrimi |
+| :--- | :--- |
+| **🏠 Ballina** | Përmbledhja e gjendjes aktuale dhe hyrjet e shpejta (quick actions) për regjistrim të menjëhershëm. |
+| **📊 Aktiviteti** | Historia e plotë e tikeve, ditari ditor, raporti i përmbledhur për mjekun, pyetjet e shpeshta (FAQ) dhe qendra e informimit. |
+| **🛠️ Mjetet** | Regjistrimi i shpejtë i një tiku, ushtrime të udhëzuara të frymëmarrjes dhe kartela shpjeguese. |
+| **🔐 Llogaria & Siguria** | Menaxhimi i profilit, ndryshimi i fjalëkalimit me matës sigurie, regjistri lokal i aktivitetit të sigurisë dhe preferencat. |
+| **🛡️ Privatësia** | Kontroll i plotë mbi të dhënat: eksportimi (shkarkimi) ose fshirja e përhershme e tyre nga pajisja. |
+
+---
+
+## 🚀 Nisja në Kompjuter
+
+Ndiq hapat e mëposhtëm për ta ekzekutuar projektin lokalisht:
 
 1. Instalo [Node.js LTS](https://nodejs.org/) nëse nuk e ke.
 2. Hape terminalin në folderin ku ndodhet `package.json`.
 3. Ekzekuto:
-
-```bash
-npm install
-npm run dev
-```
-
-4. Hape adresën lokale që shfaq Vite në terminal (zakonisht `http://localhost:5173`).
-
-## Llogaria dhe të dhënat
-
-- Krijo llogari me pseudonim dhe fjalëkalim, pastaj përdor të njëjtat të dhëna për kyçje.
-- Llogaria dhe shënimet ruhen lokalisht në `localStorage` të shfletuesit.
-- Fjalëkalimi ruhet si hash PBKDF2 me salt; nuk ruhet si tekst i lexueshëm.
-- Kjo është llogari lokale demonstrimi, jo autentikim me server. Nuk ka sinkronizim mes pajisjeve dhe të dhënat shëndetësore nuk janë të enkriptuara.
-- Nëse pastrohen të dhënat e shfletuesit ose përdoret pajisje/shfletues tjetër, llogaria lokale nuk bartet automatikisht.
-- Përdor faqen Privatësia për të shkarkuar ose fshirë të dhënat.
-
-## Kufizime të rëndësishme
-
-Ky projekt është demonstrues/studentor. Nuk jep diagnozë, nuk rekomandon trajtim dhe nuk e zëvendëson profesionistin shëndetësor. Mos vendos të dhëna identifikuese ose informacione që nuk dëshiron t'i ruash në këtë pajisje. Për përdorim real me të dhëna shëndetësore duhen rishikuar siguria, enkriptimi, autentikimi, pëlqimi dhe kërkesat ligjore.
-
-
-## Organizimi i ri i aplikacionit
-
-- **Ballina**: përmbledhja dhe hyrjet e shpejta.
-- **Aktiviteti**: historia e tikeve, ditari, raporti për mjekun, pyetjet e shpeshta dhe qendra e informimit.
-- **Mjetet**: regjistrimi i një tiki, ushtrimi i frymëmarrjes dhe kartela shpjeguese.
-- **Llogaria & siguria**: profili, ndryshimi i fjalëkalimit, aktiviteti lokal i sigurisë dhe preferencat.
-- **Privatësia**: eksportimi dhe fshirja e të dhënave.
-
-## Kufizime të rëndësishme të këtij versioni
-
-Ky është ende prototip lokal. Llogaria dhe të dhënat ruhen në `localStorage` në shfletuesin aktual; nuk ka backend, verifikim emaili, rikuperim real të fjalëkalimit, 2FA apo menaxhim të sesioneve në pajisje të tjera. Ndryshimi i fjalëkalimit verifikohet lokalisht. Për publikim dhe përdorim me të dhëna shëndetësore duhet backend i sigurt, databazë, enkriptim i të dhënave, autentikim dhe proces i verifikuar për rikuperimin e llogarisë.
+   ```bash
+   npm install
+   npm run dev
