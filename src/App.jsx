@@ -380,3 +380,5 @@ function Privacy({ data, wipe, terms }) {
   );
 }
 
+const screens = { activity: Activity, tools: Tools, welcome: Welcome, consent: Consent, terms: Terms, register: Register, login: Login, account: Account, report: Report, journal: Journal, settings: Settings, help: Help, home: Home,
+  log: Log, history: History, breath: Breath, learn: Learn, card: Card, privacy: Privacy };
