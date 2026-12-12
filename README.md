@@ -63,3 +63,11 @@ Ndiq hapat e mëposhtëm për ta ekzekutuar projektin lokalisht:
    ```bash
    npm install
    npm run dev
+
+
+
+## Authors
+- [@ArtinLimoni](https://github.com/ArtinLimoni)
+- [@artiahmeti](https://github.com/artiahmeti)
+- [@artpanxhaj](https://github.com/artpanxhaj)
+
