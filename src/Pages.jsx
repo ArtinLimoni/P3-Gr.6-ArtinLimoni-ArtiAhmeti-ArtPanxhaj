@@ -16,3 +16,18 @@ export function Report({ data }) {
     <button onClick={() => window.print()}>Printo ose ruaj si PDF</button>
   </>);
 }
+export function Journal({ data, save }) {
+  const [text, setText] = useState("");
+  const notes = data.notes || [];
+  return (<>
+    <h1>Ditari</h1>
+    <label>Si shkoi dita?<textarea rows="4" value={text} onChange={(e) => setText(e.target.value)} /></label>
+    <button disabled={!text.trim()} onClick={() => { save({ notes: [{ id: Date.now(), text }, ...notes] }); setText(""); }}>Ruaj</button>
+    {notes.map((n) => (
+      <div className="box" key={n.id}>
+        <small>{new Date(n.id).toLocaleString("sq")}</small><p>{n.text}</p>
+        <button className="alt" onClick={() => save({ notes: notes.filter((x) => x.id !== n.id) })}>Fshij</button>
+      </div>
+    ))}
+  </>);
+}
