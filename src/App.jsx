@@ -66,3 +66,129 @@ export default function App() {
     </div>
   );
 }
+
+function Welcome({ go, terms, data }) {
+  return (<>
+    <section className="hero"><div>
+      <h1>Kupto tiket e tua, me qetësi dhe privatësi</h1>
+      <p>Ditar dhe mjet ndihmës për personat me sindromën Tourette dhe familjet e tyre.</p>
+      <button onClick={() => go(data.auth && data.consent ? "login" : "consent")}>{data.auth && data.consent ? "Kyçu në llogari" : "Fillo tani"}</button>
+      <button className="alt" onClick={terms}>Kushtet e përdorimit</button>
+      </div>
+      <Art />
+    </section>
+    <ul className="points">
+      <li><Icon id="privacy" /> Të dhënat mbeten në pajisjen tënde</li>
+      <li><Icon id="history" /> Historia e tikeve për vizitën te mjeku</li>
+      <li><Icon id="card" /> Kartelë shpjeguese për shkollë ose punë</li>
+    </ul>
+    <p className="muted">Nuk vendos diagnozë dhe nuk e zëvendëson mjekun.</p>
+  </>);
+}
+
+function Consent({ save, go, terms, draft, setDraft, data }) {
+  const { age, a, b, p } = draft;
+  const set = (k) => (v) => setDraft((d) => ({ ...d, [k]: v }));
+  const setAge = set("age"), setA = set("a"), setB = set("b"), setP = set("p");
+  const minor = age === "nen16";
+  const ok = age && a && b && (!minor || p);
+  const check = (v, set, text) => (
+    <label className="check"><input type="checkbox" checked={v} onChange={(e) => set(e.target.checked)} /> <span>{text}</span></label>
+  );
+  return (<>
+    <p className="muted">Hapi 1 nga 2</p>
+    <h1>Pëlqimi yt</h1>
+    <div className="box">
+      <b>Çfarë ruajmë:</b> pseudonimin, hash-in e fjalëkalimit, grupmoshën, shënimet e tikeve dhe ditarin.<br />
+      <b>Ku:</b> vetëm në këtë shfletues. Asgjë nuk dërgohet në server.<br />
+      <b>Pse:</b> që ta shohësh historinë tënde.
+    </div>
+    <label>Mosha
+      <select value={age} onChange={(e) => setAge(e.target.value)}>
+        <option value="">Zgjidh</option>
+        <option value="nen16">Nën 16 vjeç</option>
+        <option value="mbi16">16 vjeç e lart</option>
+      </select>
+    </label>
+    {check(a, setA, "I pranoj Kushtet e përdorimit.")}
+    {check(b, setB, "Pajtohem që të ruhen të dhënat e mia shëndetësore.")}
+    {minor && check(p, setP, "Jam prindi/kujdestari dhe jap pëlqimin për fëmijën.")}
+    <button className="alt" onClick={terms}>Lexo kushtet</button>
+    <button disabled={!ok} onClick={() => { save({ consent: true, age, parent: p }); go(data.auth ? "login" : "register"); }}>Pajtohem dhe vazhdo</button>
+    <button className="alt" onClick={() => go("welcome")}>Nuk pajtohem</button>
+  </>);
+}
+
+function Terms({ go, back }) {
+  const t = [
+    ["Qëllimi", "BeyondTicks është projekt studentor për vetë-monitorim dhe informim. Nuk është pajisje mjekësore."],
+    ["Të dhënat", "Shënimet ruhen vetëm lokalisht në shfletuesin tënd. Kush e përdor të njëjtin shfletues mund t’i shohë."],
+    ["Baza ligjore", "Të dhënat shëndetësore janë të ndjeshme. I përpunojmë vetëm me pëlqimin tënd, duke u udhëhequr nga Ligji Nr. 06/L-082 për Mbrojtjen e të Dhënave Personale."],
+    ["Të drejtat e tua", "Mund t’i shohësh, shkarkosh dhe fshish të dhënat, dhe ta tërheqësh pëlqimin në çdo kohë te Privatësia."],
+    ["Llogaria", "Fjalëkalimi ruhet vetëm si hash, lokalisht. Shënimet dhe ditari nuk janë të enkriptuara."],
+    ["Të miturit", "Nën 16 vjeç kërkohet pëlqimi i prindit ose kujdestarit."],
+    ["Përgjegjësia", "Për vendime shëndetësore këshillohu me mjek. Në rast urgjence thirr 112."],
+  ];
+  return (<>
+    <h1>Kushtet e përdorimit</h1>
+    {t.map(([h, x]) => <div className="box" key={h}><b>{h}</b><br />{x}</div>)}
+    <button onClick={() => go(back)}>Kthehu</button>
+  </>);
+}
+
+const MOODS = [
+  ["😌", "Qetë", "Bukur. Mund ta shënosh ditën ose të mësosh ****a të re.", "learn", "Mëso ****a"],
+  ["😣", "Në stres", "Merr një pushim të shkurtër. Nuk ke pse të nxitosh.", "breath", "Fillo frymëmarrjen"],
+  ["😴", "Lodhur", "Lodhja mund të jetë shkaktar. Shënoje nëse vëren tike.", "log", "Shëno një tik"],
+];
+
+function Mood({ go }) {
+  const [m, setM] = useState(null);
+  return (
+    <div className="box mood">
+      <b>Si po ndihesh tani?</b>
+      <div className="seg">
+        {MOODS.map((x) => <button key={x[1]} aria-pressed={m === x} onClick={() => setM(x)}><span>{x[0]}</span>{x[1]}</button>)}
+      </div>
+      {m && <p>{m[2]} <button onClick={() => go(m[3])}>{m[4]}</button></p>}
+    </div>
+  );
+}
+
+function Home({ data, go, terms }) {
+  const week = data.logs.filter((l) => Date.now() - l.id < 7 * 864e5);
+  const avg = week.length ? (week.reduce((t, l) => t + l.level, 0) / week.length).toFixed(1) : "–";
+  return (<>
+    <div className="welcome">
+      <div>
+        <p>{new Date().toLocaleDateString("sq", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <h1>Përshëndetje{data.name && `, ${data.name}`}</h1>
+      </div>
+      <button onClick={() => go("log")}>Shëno një tik</button>
+    </div>
+    <Mood go={go} />
+    <div className="stats">
+      <div><strong>{week.length}</strong>tike të shënuara në 7 ditë</div>
+      <div><strong>{avg}</strong>intensiteti mesatar nga 5</div>
+    </div>
+    <Chart logs={data.logs} />
+    <h2>Mjetet</h2>
+    <div className="grid">
+      {[["log","Shëno një tik","Merr vetëm pak sekonda"],["breath","Frymëmarrje","Një pushim i qetë"],["learn","Mëso për Tourette","Fakte të shkurtra"],["card","Kartela ime","Për shkollë ose punë"]].map(([id, t, d]) => (
+        <button className="tile" key={id} onClick={() => go(id)}><Icon id={id} /><b>{t}</b><small>{d}</small></button>
+      ))}
+    </div>
+    <button className="link" onClick={terms}>Kushtet e përdorimit</button>
+  </>);
+}
+
+function Log({ data, save, go }) {
+  const [type, setType] = useState("Motorik");
+  const [level, setLevel] = useState(3);
+  const [trigger, setTrigger] = useState("Nuk e di");
+  const [note, setNote] = useState("");
+  const seg = (label, value, set, list) => (
+    <fieldset><legend>{label}</legend><div className="seg">
+      {list.map((x) => <button type="button" key={x} aria-pressed={value === x} onClick={() => set(x)}>{x}</button>)}
+    </div></fieldset>
+  );
