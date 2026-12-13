@@ -102,7 +102,7 @@ export function Help() {
     ["Ku ruhen të dhënat?", "Vetëm në këtë shfletues."],
     ["A është e sigurt llogaria?", "Është mbrojtje lokale demonstruese. Shënimet nuk janë të enkriptuara."],
     ["Si e ndryshoj fjalëkalimin?", "Hape faqen Llogaria,aty gjenë vendin se ku mund ta ndryshosh fjalëkalimin."],
-    ["E harrova fjalëkalimin?", "Nuk mund të rikthehet. Mund t’i fshish të dhënat dhe të fillosh nga e para."],
+    ["E harrova fjalëkalimin?", "Nuk mund të rikthehet, meqë të dhënat ruhen vetëm në shfletues. Mund t’i fshish të dhënat dhe të fillosh nga e para."],
   ];
   return (<>
     <h1>Ndihmë</h1>
